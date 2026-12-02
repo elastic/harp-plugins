@@ -251,7 +251,7 @@ func buildCustomRules(def *terraformerv1.AppRoleDefinition, env string) ([]tmpSe
 
 		customRules = append(customRules, tmpSecretModel{
 			Path:         vpath.SanitizePath(customPath),
-			Description:  customRule.Description,
+			Description:  strings.ReplaceAll(customRule.Description, "{env}", res.Environment),
 			Capabilities: filterCapabilities(customRule.Capabilities),
 		})
 	}

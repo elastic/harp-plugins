@@ -76,8 +76,8 @@ resource "vault_approle_auth_backend_role" "{{.ObjectName}}" {
 {{- end }}
 
   token_policies = [
-	"cso-default",
-	"service-default",
+    "cso-default",
+    "service-default",
     "service-{{.ObjectName}}",
   ]
 }
